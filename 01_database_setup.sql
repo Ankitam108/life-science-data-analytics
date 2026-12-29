@@ -155,7 +155,7 @@ CREATE TABLE gene_tests
 
 INSERT INTO gene_tests 
 VALUES
-(1, 1, 'Galectin-3', 'rs4644', 'Chr19', '2026-01-20', 'Variant detected'),
+(1, 1, 'Galectin-3', 'rs4644', 'Chr14', '2026-01-20', 'Variant detected'),
 (2, 2, 'BRCA1', 'rs1799950', 'Chr17', '2026-02-25', 'No variant found'),
 (3, 4, 'TP53', 'Mutation', 'Chr17', '2026-03-15', 'Variant detected'),
 (4, 10, 'EGFR', 'Deletion', 'Chr7', '2026-03-20', 'Variant detected'),
