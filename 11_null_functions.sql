@@ -43,7 +43,7 @@ SELECT
        
        COUNT(CASE WHEN a.status = 'Completed' THEN 1 END) 
        /
-       NULLIF(COUNT(CASE WHEN a.status = 'Scheduled' THEN 1 END), 0)
+       NULLIF(COUNT(CASE WHEN a.status = 'Scheduled' THEN 1 END), 0) completed_scheduled_ratio
        
 FROM doctors d
 JOIN appointments a
