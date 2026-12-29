@@ -31,12 +31,12 @@ GROUP BY
 -- Q4. AVG + GROUP BY: Find average age for each disease
 SELECT 
   disease, 
-  AVG(age) AS average_count
+  AVG(age) AS average_age
 FROM patients
 GROUP BY 
   disease;
 
--- Q5. MAX + GROUP BY: Find the oldest patient in each city
+-- Q5. MAX + GROUP BY: Find the highest patient age in each city
 SELECT 
   city,
   MAX(age) AS max_age
