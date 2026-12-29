@@ -80,8 +80,7 @@ WHERE
 -- Q8. DATEDIFF + AVG: Find the average number of days
 --      between a patient's appointment date and lab test date.
 SELECT 
-       ABS(AVG(DATEDIFF(DAY, lt.test_date, a.appointment_date))) average_days
-
+       AVG(ABS(DATEDIFF(DAY, lt.test_date, a.appointment_date))) AS average_days
        
 FROM patients p
 JOIN appointments a
