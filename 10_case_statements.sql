@@ -68,7 +68,7 @@ SELECT
        CASE
        
             WHEN age > 50 THEN 'Senior'
-            WHEN age > 30 THEN 'Middle aged'
+            WHEN age > 30 THEN 'Middle Aged'
             ELSE 'Young'
             END AS age_category,
        
@@ -77,7 +77,7 @@ FROM patients
 GROUP BY 
        CASE       
              WHEN age > 50 THEN 'Senior'
-             WHEN age > 30 THEN 'Middle aged'
+             WHEN age > 30 THEN 'Middle Aged'
              ELSE 'Young'
        END;
 
@@ -86,18 +86,11 @@ GROUP BY
 --     age 40–60 = Moderate Risk
 --     below 40 = Low Risk
 SELECT 
-       p.age,
-       m.category,
-       
+       name,
+       age,
        CASE
-       
-            WHEN p.age > 60 THEN 'High Risk'
-            WHEN p.age BETWEEN 40 AND 60 THEN 'Moderate Risk'
+            WHEN age > 60 THEN 'High Risk'
+            WHEN age BETWEEN 40 AND 60 THEN 'Moderate Risk'
             ELSE 'Low Risk'
-            END AS health_risk_category
-       
-FROM patients p
-JOIN prescriptions pr
-       ON p.patient_id = pr.patient_id
-JOIN medicines m
-       ON pr.medicine_id = m.medicine_id;
+       END AS health_risk_category
+FROM patients;
