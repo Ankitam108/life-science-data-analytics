@@ -55,7 +55,7 @@ WITH RECURSIVE
     SELECT DATEADD(DAY, 1, earliest_date),
            start_date
     FROM appointment_dates_sequence
-    WHERE earliest_date < DATEADD(DAY, 30, start_date)
+    WHERE earliest_date < DATEADD(DAY, 29, start_date)
    )
 
 SELECT earliest_date::DATE
