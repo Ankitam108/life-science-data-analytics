@@ -62,13 +62,12 @@ FROM patients
 GROUP BY 
        disease
 HAVING 
-       COUNT(patient_id) > 2
+       COUNT(patient_id) > 2;
 
--- Q7. GROUP BY + JOIN + HAVING: Find doctors who
---     have treated more than 2 unique patients
+-- Q7. GROUP BY + JOIN + HAVING: Find doctors with appointments for more than 2 unique patients
 SELECT 
        d.name doctors,
-       COUNT(DISTINCT p.name) patients
+       COUNT(DISTINCT p.patient_id) patients
 FROM appointments a
 JOIN doctors d
        ON a.doctor_id = d.doctor_id
@@ -77,4 +76,4 @@ JOIN patients p
 GROUP BY 
        d.name
 HAVING 
-       COUNT(DISTINCT p.name) > 2;
+       COUNT(DISTINCT p.patient_id) > 2;
