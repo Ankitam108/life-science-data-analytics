@@ -25,7 +25,7 @@ LEFT JOIN patients p
        ON a.patient_id = p.patient_id;
 
 -- Q3. JOIN + GROUP BY: Find the number of patients
---     treated by each doctor
+--     with appointments for each doctor
 SELECT 
        d.name doctors,
        COUNT(DISTINCT p.patient_id) patients
