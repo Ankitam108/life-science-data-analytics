@@ -18,7 +18,7 @@ FROM patients;
 --     with a fixed label such as 'Patient: ' before the name.
 SELECT 
        name,
-       CONCAT('Patient', ' ', ':', ' ', name) full_patient_name
+       CONCAT('Patient: ', name) AS full_patient_name
        
 FROM patients;
 
