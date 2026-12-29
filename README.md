@@ -34,7 +34,7 @@ Database: `HEALTHCARE_ANALYTICS`, schema: `RAW_DATA`
 ## How to run
 
 1. Run `01_database_setup.sql` in Snowflake to create the tables and load the data.
-2. Run the other scripts as needed.
+2. Then run any other script to see that topic's queries.
 
 ## Files
 
