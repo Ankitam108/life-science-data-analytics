@@ -11,28 +11,23 @@ GROUP BY gene_name;
 --     tested for each gene.
 SELECT 
        gene_name,
-       COUNT(patient_id) patient_count
+       COUNT(DISTINCT patient_id) patient_id
 
 FROM gene_tests
 GROUP BY gene_name;
 
--- Q3. GENE ANALYSIS: Find the most frequently tested
---     gene.
-SELECT 
-       gene_name,
-       COUNT(gene_test_id) test_count
+-- Q3: show all genes tied for most tested
+SELECT gene_name,
+       COUNT(gene_test_id) AS test_count
 FROM gene_tests
-GROUP BY  
-         gene_name
-ORDER BY    
-        COUNT(gene_test_id) DESC;
+GROUP BY gene_name
+QUALIFY RANK() OVER (ORDER BY COUNT(gene_test_id) DESC) = 1;
 
--- Q4. VARIANT ANALYSIS: Find the number of patients
---     for each gene variant.
-SELECT 
-       variant_found,
-       COUNT(patient_id) patient_count
+-- Q4: leave out 'None', as it isn't a variant
+SELECT variant_found,
+       COUNT(DISTINCT patient_id) AS patient_count
 FROM gene_tests
+WHERE variant_found <> 'None'
 GROUP BY variant_found;
 
 -- Q5. PATIENT + GENE ANALYSIS: Display each patient's
@@ -51,34 +46,21 @@ LEFT JOIN gene_tests gt
 --     different variants/results identified for each gene.
 SELECT
         gene_name,
-        COUNT(variant_found) variant_count
+        COUNT(DISTINCT NULLIF(variant_found, 'None')) variant_count
 
 FROM gene_tests
 GROUP BY gene_name;
 
--- Q7. FINAL GENOMICS ANALYSIS: Find the gene with the
---     highest number of patients tested and display
---     the gene, number of patients, and percentage of
---     all gene-tested patients.
-WITH patient_count
-AS
-(
-    SELECT
-        gene_name,
-        COUNT(DISTINCT patient_id) AS patient_count
+-- Q7: show all top genes with their percentage
+WITH patient_count AS (
+    SELECT gene_name,
+           COUNT(DISTINCT patient_id) AS patient_count
     FROM gene_tests
     GROUP BY gene_name
 )
-
-SELECT
-    gene_name,
-    patient_count,
-    ROUND(
-        patient_count * 100 / SUM(patient_count) OVER (),
-        2)
-        AS percentage_of_all_patients
-        
+SELECT gene_name, patient_count,
+       ROUND(patient_count * 100 /
+             (SELECT COUNT(DISTINCT patient_id) FROM gene_tests), 2)
+       AS percentage_of_tested_patients
 FROM patient_count
-ORDER BY 
-      patient_count DESC
-LIMIT 1;
+QUALIFY RANK() OVER (ORDER BY patient_count DESC) = 1;
