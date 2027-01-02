@@ -1,4 +1,4 @@
--- Snowflake uses search optimization rather then conventional database indexes
+-- Snowflake uses search optimization rather than conventional database indexes
 
 -- Q1. SEARCH OPTIMIZATION: Add search optimization to
 --     the patients table to improve searches on the
@@ -30,7 +30,7 @@ SELECT name, city
 FROM patients
 WHERE city = 'gurugram';
 
--- Q5. PERFORMANCE ANALYSIS: Use EXPLAIN to examine the
+-- Q3. PERFORMANCE ANALYSIS: Use EXPLAIN to examine the
 --     query execution plan for a query that filters
 --     patients by city.
 EXPLAIN
