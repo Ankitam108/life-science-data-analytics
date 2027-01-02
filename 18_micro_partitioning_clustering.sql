@@ -17,7 +17,7 @@ SELECT * FROM appointment_clustering;
 -- Q3. MICRO-PARTITIONS: Use SYSTEM$CLUSTERING_INFORMATION
 --     to examine the clustering information of the
 --     appointments table.
-SELECT SYSTEM$CLUSTERING_INFORMATION ('appointment_clustering');
+SELECT SYSTEM$CLUSTERING_INFORMATION ('clustered_appointments_table');
 
 -- Q4. CLUSTERING INFORMATION: Check the clustering
 --     information of the clustered appointments table.
