@@ -77,3 +77,5 @@ FROM patient_audit;
 ALTER TASK patient_audit_task SUSPEND;
 
 DELETE FROM patients WHERE patient_id = 22;
+
+SELECT * FROM patients WHERE patient_id IN (21, 22);
