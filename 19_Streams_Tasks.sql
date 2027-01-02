@@ -72,3 +72,8 @@ EXECUTE TASK patient_audit_task;
 -- CHECK AUDIT TABLE
 SELECT * 
 FROM patient_audit;
+
+-- Clean up test data
+ALTER TASK patient_audit_task SUSPEND;
+
+DELETE FROM patients WHERE patient_id = 22;
