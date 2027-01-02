@@ -2,12 +2,20 @@
 
 SQL analysis of a sample healthcare dataset that links patients, appointments, lab tests, prescriptions and genetic tests. The project applies my Human Genetics background to healthcare and gene-variant data.
 
+## Key findings (sample data)
+
+- COPD was the most common condition (4 of 15 patients)
+- Cancer patients had the highest average age (about 42 years)
+- March had the most appointments (4 of 8)
+- The pulmonologist had the most appointments (3 of 8)
+- 3 of 5 genetic tests detected a variant
+
 ## What the analysis covers
 
 - Patient demographics and disease distribution
 - Doctor and appointment activity, including date-based trends
 - Lab testing and prescription information
-- Genetic test results and detected variants (genes include Galectin-3, BRCA1, TP53 and EGFR)
+- Genetic test results and detected variants (Galectin-3, BRCA1, TP53, EGFR and CFTR)
 - Relationships between genes and diseases
 
 ## Data model
