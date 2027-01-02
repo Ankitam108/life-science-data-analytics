@@ -44,8 +44,8 @@ FROM patients;
 -- Q3. SQL FUNCTION: Create a function that accepts a
 --     disease name and returns the number of patients
 --     having that disease.
-CREATE FUNCTION 
-  disease_name(disease_name VARCHAR)
+CREATE OR REPLACE FUNCTION 
+  patient_count_by_disease (disease_name VARCHAR)
 RETURNS NUMBER
 LANGUAGE SQL 
 AS
