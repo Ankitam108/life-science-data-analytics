@@ -136,3 +136,9 @@ SELECT * FROM PATIENTS;
 
 SELECT * FROM PATIENTS 
 WHERE patient_id = 21;
+
+-- Clean up test data
+DELETE FROM patients WHERE patient_id = 21;
+
+-- Check that test patients are removed
+SELECT * FROM patients WHERE patient_id IN (21, 22);
